@@ -1,128 +1,183 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sneakers Shop</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sneakers commerce</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="shortcut icon" href="../assets/main/logo-header.png" type="image/x-icon">
   <style>
-    #noResults { display: none; }
+    @keyframes smooth-float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0); }
+    }
+    .logo-bounce:hover {
+      animation: smooth-float 2s ease-in-out infinite;
+      cursor: pointer;
+    }
   </style>
 </head>
-<body class="bg-gray-100 p-4">
+<body class="p-[2vw] w-full bg-[#E7F6FF]">
+  <div class="bg-white p-[3vw] rounded-xl">
 
-  <!-- ШАПКА -->
-  <header class="flex flex-col md:flex-row justify-between items-center bg-white p-4 rounded-lg shadow mb-6">
-    <h1 class="text-2xl font-bold">Sneakers Shop</h1>
-    <nav class="flex gap-6 mt-3 md:mt-0">
-      <a href="#" class="text-gray-600 hover:text-black">Главная</a>
-      <a href="#" class="text-gray-600 hover:text-black">Избранное</a>
-      <a href="#" class="text-gray-600 hover:text-black">Профиль</a>
-    </nav>
-  </header>
+    <header class="flex flex-col md:flex-row items-center justify-between gap-4 mb-5">
+      <div class="logo flex items-center gap-5">
+        <img src="../assets/main/logo-header.png" alt="" class="logo-bounce w-14 h-14">
+        <div class="logo-text">
+          <h1 class="text-2xl md:text-3xl font-bold">Sneakers RPO6</h1>
+          <p class="text-slate-400 text-sm md:text-base">Магазин лучших кроссовок</p>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-5 justify-center md:justify-end">
+        <div class="flex items-center gap-2 transition-transform duration-300 hover:scale-110 cursor-pointer">
+          <img src="../assets/icons/header/cart.svg" alt="" class="w-5 h-5">
+          <p class="text-slate-500">50.000 тг</p>
+        </div>
+        <div class="flex items-center gap-2 transition-transform duration-300 hover:scale-110 cursor-pointer">
+          <img src="../assets/icons/header/favorite.svg" alt="" class="w-5 h-5">
+          <p class="text-slate-500">Избранное</p>
+        </div>
+        <div class="flex items-center gap-2 transition-transform duration-300 hover:scale-110 cursor-pointer">
+          <img src="../assets/icons/header/profile.svg" alt="" class="w-5 h-5">
+          <p class="text-slate-500">Профиль</p>
+        </div>
+      </nav>
+    </header>
 
-  <!-- ПОИСК -->
-  <div class="flex justify-between items-center mb-4">
-    <h2 class="text-xl font-bold">Все кроссовки</h2>
-    <div class="flex items-center border rounded px-2 bg-white">
-      <input id="searchInput" type="text" placeholder="Поиск..." class="outline-none p-1">
-    </div>
+    <hr class="h-0.5 mx-auto my-4 bg-gray-400 border-0 rounded-sm md:my-10 dark:bg-gray-300">
+
+    
+    <section class="products flex flex-col gap-6 mb-10">
+      <div class="w-full flex justify-center mb-6">
+        <img src="../assets/main/frog.png" alt="MG-фрок" class="w-full max-w-6xl object-contain">
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 w-full">
+        <h1 class="text-2xl md:text-3xl font-bold">Все кроссовки</h1>
+        <div class="search flex items-center gap-2 border border-gray-200 rounded-sm w-full sm:max-w-md">
+          <img src="../assets/icons/search.svg" alt="search icon" class="ml-2 w-5 h-5">
+          <input type="text" class="outline-none flex-1 py-1 px-2 text-sm md:text-base" placeholder="Поиск кроссовок...">
+        </div>
+      </div>
+
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+       
+        <div class="relative bg-white border border-gray-200 p-4 rounded-2xl shadow hover:shadow-lg transition">
+          <img src="../assets/icons/like-disabled.svg" class="like absolute top-4 right-4 w-6 h-6 cursor-pointer" alt="like">
+          <img src="../assets/products/1.jpg" alt="sneaker" class="w-full rounded-xl mb-4">
+          <p class="font-medium text-sm md:text-base">Nike Blazer Mid Suede</p>
+          <div class="flex justify-between items-center mt-3">
+            <div>
+              <span class="text-gray-400 font-bold text-xs md:text-sm">ЦЕНА:</span>
+              <p class="font-bold text-sm md:text-base">35.000 тг</p>
+            </div>
+            <img src="../assets/icons/add-product-disabled.svg" alt="add" class="add-btn w-7 h-7 cursor-pointer transition">
+          </div>
+        </div>
+
+        <div class="relative bg-white border border-gray-200 p-4 rounded-2xl shadow hover:shadow-lg transition">
+          <img src="../assets/icons/like-disabled.svg" class="like absolute top-4 right-4 w-6 h-6 cursor-pointer" alt="like">
+          <img src="../assets/products/2.jpg" alt="sneaker" class="w-full rounded-xl mb-4">
+          <p class="font-medium text-sm md:text-base">Nike Air Max 270</p>
+          <div class="flex justify-between items-center mt-3">
+            <div>
+              <span class="text-gray-400 font-bold text-xs md:text-sm">ЦЕНА:</span>
+              <p class="font-bold text-sm md:text-base">40.000 тг</p>
+            </div>
+            <img src="../assets/icons/add-product-disabled.svg" alt="add" class="add-btn w-7 h-7 cursor-pointer transition">
+          </div>
+        </div>
+
+        <div class="relative bg-white border border-gray-200 p-4 rounded-2xl shadow hover:shadow-lg transition">
+          <img src="../assets/icons/like-disabled.svg" class="like absolute top-4 right-4 w-6 h-6 cursor-pointer" alt="like">
+          <img src="../assets/products/3.jpg" alt="sneaker" class="w-full rounded-xl mb-4">
+          <p class="font-medium text-sm md:text-base">Nike Air Force 1</p>
+          <div class="flex justify-between items-center mt-3">
+            <div>
+              <span class="text-gray-400 font-bold text-xs md:text-sm">ЦЕНА:</span>
+              <p class="font-bold text-sm md:text-base">45.000 тг</p>
+            </div>
+            <img src="../assets/icons/add-product-disabled.svg" alt="add" class="add-btn w-7 h-7 cursor-pointer transition">
+          </div>
+        </div>
+
+      
+        <div class="relative bg-white border border-gray-200 p-4 rounded-2xl shadow hover:shadow-lg transition">
+          <img src="../assets/icons/like-disabled.svg" class="like absolute top-4 right-4 w-6 h-6 cursor-pointer" alt="like">
+          <img src="../assets/products/4.jpg" alt="sneaker" class="w-full rounded-xl mb-4">
+          <p class="font-medium text-sm md:text-base">Adidas Yeezy Boost</p>
+          <div class="flex justify-between items-center mt-3">
+            <div>
+              <span class="text-gray-400 font-bold text-xs md:text-sm">ЦЕНА:</span>
+              <p class="font-bold text-sm md:text-base">60.000 тг</p>
+            </div>
+            <img src="../assets/icons/add-product-disabled.svg" alt="add" class="add-btn w-7 h-7 cursor-pointer transition">
+          </div>
+        </div>
+
+       
+        <div class="relative bg-white border border-gray-200 p-4 rounded-2xl shadow hover:shadow-lg transition">
+          <img src="../assets/icons/like-disabled.svg" class="like absolute top-4 right-4 w-6 h-6 cursor-pointer" alt="like">
+          <img src="../assets/products/5.jpg" alt="sneaker" class="w-full rounded-xl mb-4">
+          <p class="font-medium text-sm md:text-base">Puma RS-X</p>
+          <div class="flex justify-between items-center mt-3">
+            <div>
+              <span class="text-gray-400 font-bold text-xs md:text-sm">ЦЕНА:</span>
+              <p class="font-bold text-sm md:text-base">33.000 тг</p>
+            </div>
+            <img src="../assets/icons/add-product-disabled.svg" alt="add" class="add-btn w-7 h-7 cursor-pointer transition">
+          </div>
+        </div>
+
+     
+        <div class="relative bg-white border border-gray-200 p-4 rounded-2xl shadow hover:shadow-lg transition">
+          <img src="../assets/icons/like-disabled.svg" class="like absolute top-4 right-4 w-6 h-6 cursor-pointer" alt="like">
+          <img src="../assets/products/6.jpg" alt="sneaker" class="w-full rounded-xl mb-4">
+          <p class="font-medium text-sm md:text-base">New Balance 574</p>
+          <div class="flex justify-between items-center mt-3">
+            <div>
+              <span class="text-gray-400 font-bold text-xs md:text-sm">ЦЕНА:</span>
+              <p class="font-bold text-sm md:text-base">38.000 тг</p>
+            </div>
+            <img src="../assets/icons/add-product-disabled.svg" alt="add" class="add-btn w-7 h-7 cursor-pointer transition">
+          </div>
+        </div>
+
+      
+        <div class="relative bg-white border border-gray-200 p-4 rounded-2xl shadow hover:shadow-lg transition">
+          <img src="../assets/icons/like-disabled.svg" class="like absolute top-4 right-4 w-6 h-6 cursor-pointer" alt="like">
+          <img src="../assets/products/7.jpg" alt="sneaker" class="w-full rounded-xl mb-4">
+          <p class="font-medium text-sm md:text-base">Reebok Classic</p>
+          <div class="flex justify-between items-center mt-3">
+            <div>
+              <span class="text-gray-400 font-bold text-xs md:text-sm">ЦЕНА:</span>
+              <p class="font-bold text-sm md:text-base">29.000 тг</p>
+            </div>
+            <img src="../assets/icons/add-product-disabled.svg" alt="add" class="add-btn w-7 h-7 cursor-pointer transition">
+          </div>
+        </div>
+
+        
+        <div class="relative bg-white border border-gray-200 p-4 rounded-2xl shadow hover:shadow-lg transition">
+          <img src="../assets/icons/like-disabled.svg" class="like absolute top-4 right-4 w-6 h-6 cursor-pointer" alt="like">
+          <img src="../assets/products/8.jpg" alt="sneaker" class="w-full rounded-xl mb-4">
+          <p class="font-medium text-sm md:text-base">Converse Chuck Taylor</p>
+          <div class="flex justify-between items-center mt-3">
+            <div>
+              <span class="text-gray-400 font-bold text-xs md:text-sm">ЦЕНА:</span>
+              <p class="font-bold text-sm md:text-base">25.000 тг</p>
+            </div>
+            <img src="../assets/icons/add-product-disabled.svg" alt="add" class="add-btn w-7 h-7 cursor-pointer transition">
+          </div>
+        </div>
+
+      </div>
+    </section>
   </div>
-
-  <!-- Сообщение если ничего не найдено -->
-  <div id="noResults" class="text-center text-gray-500 mb-4">Ничего не найдено</div>
-
-  <!-- ТОВАРЫ -->
-  <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-
-    <!-- КАРТОЧКА -->
-    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
-      <img src="https://via.placeholder.com/200x150" alt="Nike Air Max" class="rounded mb-3">
-      <p class="product-title font-semibold">Nike Air Max</p>
-      <p class="text-gray-500">35 000 тг</p>
-      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
-    </div>
-
-    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
-      <img src="https://via.placeholder.com/200x150" alt="Adidas Superstar" class="rounded mb-3">
-      <p class="product-title font-semibold">Adidas Superstar</p>
-      <p class="text-gray-500">28 000 тг</p>
-      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
-    </div>
-
-    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
-      <img src="https://via.placeholder.com/200x150" alt="Puma RS-X" class="rounded mb-3">
-      <p class="product-title font-semibold">Puma RS-X</p>
-      <p class="text-gray-500">30 000 тг</p>
-      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
-    </div>
-
-    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
-      <img src="https://via.placeholder.com/200x150" alt="New Balance 574" class="rounded mb-3">
-      <p class="product-title font-semibold">New Balance 574</p>
-      <p class="text-gray-500">38 000 тг</p>
-      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
-    </div>
-
-    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
-      <img src="https://via.placeholder.com/200x150" alt="Reebok Classic" class="rounded mb-3">
-      <p class="product-title font-semibold">Reebok Classic</p>
-      <p class="text-gray-500">29 000 тг</p>
-      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
-    </div>
-
-    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
-      <img src="https://via.placeholder.com/200x150" alt="Converse Chuck Taylor" class="rounded mb-3">
-      <p class="product-title font-semibold">Converse Chuck Taylor</p>
-      <p class="text-gray-500">25 000 тг</p>
-      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
-    </div>
-
-    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
-      <img src="https://via.placeholder.com/200x150" alt="Nike Lebron XVIII Low" class="rounded mb-3">
-      <p class="product-title font-semibold">Nike Lebron XVIII Low</p>
-      <p class="text-gray-500">35 000 тг</p>
-      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
-    </div>
-
-    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
-      <img src="https://via.placeholder.com/200x150" alt="Nike Kyrie Flytrap IV" class="rounded mb-3">
-      <p class="product-title font-semibold">Nike Kyrie Flytrap IV</p>
-      <p class="text-gray-500">35 000 тг</p>
-      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
-    </div>
-
-  </div>
-
-  <script>
-    // кнопка "+"
-    document.querySelectorAll('.add-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        btn.classList.toggle('bg-gray-300');
-        btn.classList.toggle('bg-green-500');
-      });
-    });
-
-    // поиск
-    const input = document.getElementById('searchInput');
-    const grid = document.getElementById('productsGrid');
-    const noResults = document.getElementById('noResults');
-
-    input.addEventListener('input', () => {
-      const q = input.value.toLowerCase();
-      let visible = 0;
-      grid.querySelectorAll('.product-title').forEach(title => {
-        const card = title.closest('div');
-        if (title.textContent.toLowerCase().includes(q)) {
-          card.style.display = '';
-          visible++;
-        } else {
-          card.style.display = 'none';
-        }
-      });
-      noResults.style.display = visible ? 'none' : 'block';
-    });
-  </script>
+  <script src="script.js"></script>
 
 </body>
 </html>
