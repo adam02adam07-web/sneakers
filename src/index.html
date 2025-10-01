@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sneakers Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    #noResults { display: none; }
+  </style>
+</head>
+<body class="bg-gray-100 p-4">
+
+  <!-- ШАПКА -->
+  <header class="flex flex-col md:flex-row justify-between items-center bg-white p-4 rounded-lg shadow mb-6">
+    <h1 class="text-2xl font-bold">Sneakers Shop</h1>
+    <nav class="flex gap-6 mt-3 md:mt-0">
+      <a href="#" class="text-gray-600 hover:text-black">Главная</a>
+      <a href="#" class="text-gray-600 hover:text-black">Избранное</a>
+      <a href="#" class="text-gray-600 hover:text-black">Профиль</a>
+    </nav>
+  </header>
+
+  <!-- ПОИСК -->
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-xl font-bold">Все кроссовки</h2>
+    <div class="flex items-center border rounded px-2 bg-white">
+      <input id="searchInput" type="text" placeholder="Поиск..." class="outline-none p-1">
+    </div>
+  </div>
+
+  <!-- Сообщение если ничего не найдено -->
+  <div id="noResults" class="text-center text-gray-500 mb-4">Ничего не найдено</div>
+
+  <!-- ТОВАРЫ -->
+  <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+    <!-- КАРТОЧКА -->
+    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
+      <img src="https://via.placeholder.com/200x150" alt="Nike Air Max" class="rounded mb-3">
+      <p class="product-title font-semibold">Nike Air Max</p>
+      <p class="text-gray-500">35 000 тг</p>
+      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
+    </div>
+
+    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
+      <img src="https://via.placeholder.com/200x150" alt="Adidas Superstar" class="rounded mb-3">
+      <p class="product-title font-semibold">Adidas Superstar</p>
+      <p class="text-gray-500">28 000 тг</p>
+      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
+    </div>
+
+    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
+      <img src="https://via.placeholder.com/200x150" alt="Puma RS-X" class="rounded mb-3">
+      <p class="product-title font-semibold">Puma RS-X</p>
+      <p class="text-gray-500">30 000 тг</p>
+      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
+    </div>
+
+    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
+      <img src="https://via.placeholder.com/200x150" alt="New Balance 574" class="rounded mb-3">
+      <p class="product-title font-semibold">New Balance 574</p>
+      <p class="text-gray-500">38 000 тг</p>
+      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
+    </div>
+
+    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
+      <img src="https://via.placeholder.com/200x150" alt="Reebok Classic" class="rounded mb-3">
+      <p class="product-title font-semibold">Reebok Classic</p>
+      <p class="text-gray-500">29 000 тг</p>
+      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
+    </div>
+
+    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
+      <img src="https://via.placeholder.com/200x150" alt="Converse Chuck Taylor" class="rounded mb-3">
+      <p class="product-title font-semibold">Converse Chuck Taylor</p>
+      <p class="text-gray-500">25 000 тг</p>
+      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
+    </div>
+
+    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
+      <img src="https://via.placeholder.com/200x150" alt="Nike Lebron XVIII Low" class="rounded mb-3">
+      <p class="product-title font-semibold">Nike Lebron XVIII Low</p>
+      <p class="text-gray-500">35 000 тг</p>
+      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
+    </div>
+
+    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
+      <img src="https://via.placeholder.com/200x150" alt="Nike Kyrie Flytrap IV" class="rounded mb-3">
+      <p class="product-title font-semibold">Nike Kyrie Flytrap IV</p>
+      <p class="text-gray-500">35 000 тг</p>
+      <button class="add-btn mt-auto w-10 h-10 rounded-full bg-gray-300 text-white font-bold">+</button>
+    </div>
+
+  </div>
+
+  <script>
+    // кнопка "+"
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('bg-gray-300');
+        btn.classList.toggle('bg-green-500');
+      });
+    });
+
+    // поиск
+    const input = document.getElementById('searchInput');
+    const grid = document.getElementById('productsGrid');
+    const noResults = document.getElementById('noResults');
+
+    input.addEventListener('input', () => {
+      const q = input.value.toLowerCase();
+      let visible = 0;
+      grid.querySelectorAll('.product-title').forEach(title => {
+        const card = title.closest('div');
+        if (title.textContent.toLowerCase().includes(q)) {
+          card.style.display = '';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      noResults.style.display = visible ? 'none' : 'block';
+    });
+  </script>
+
+</body>
+</html>
+
